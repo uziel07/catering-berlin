@@ -1,0 +1,161 @@
+<!-- Hero -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="hero-icon">✦</div>
+    <span class="hero-badge">Cocina gourmet</span>
+    <h1>Experiencia <span class="text-accent">Gourmet</span><br />en tu Mesa</h1>
+    <p class="hero-subtitle">
+      Comida saludable y premium preparada por chefs profesionales.<br />
+      Delivery rápido y experiencias culinarias únicas.
+    </p>
+    <div class="hero-actions">
+      <a class="btn-primary" routerLink="/menu">
+        Ver Menú
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </a>
+      <a class="btn-outline" routerLink="/contact">Hacer Pedido</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat">
+        <div class="stat-number">500+</div>
+        <div class="stat-label">Platillos Servidos</div>
+      </div>
+      <div class="stat">
+        <div class="stat-number">4.9</div>
+        <div class="stat-label">Rating Promedio</div>
+      </div>
+      <div class="stat">
+        <div class="stat-number">45min</div>
+        <div class="stat-label">Tiempo de Entrega</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-fade"></div>
+</section>
+
+<!-- Features -->
+<section class="section features">
+  <div class="container">
+    <div class="section-header">
+      <h2>¿Por Qué Elegirnos?</h2>
+      <p>Nos dedicamos a ofrecer la mejor experiencia gastronómica con calidad premium</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card" *ngFor="let f of features">
+        <div class="feature-icon">{{ f.icon }}</div>
+        <h3>{{ f.title }}</h3>
+        <p>{{ f.description }}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Popular Menu -->
+<section class="section menu-section">
+  <div class="container">
+    <div class="section-header">
+      <h2>Platillos Populares</h2>
+      <p>Descubre nuestras creaciones más solicitadas preparadas con pasión</p>
+    </div>
+<div class="menu-grid">
+        <div class="menu-card" *ngFor="let item of featuredProducts">
+          <div class="menu-card-image">
+            <img *ngIf="getProductImage(item.imageKey)" [src]="getProductImage(item.imageKey)" [alt]="item.name" class="menu-card-img" />
+            <div *ngIf="!getProductImage(item.imageKey)" class="menu-card-placeholder">
+              <span>{{ item.name.charAt(0) }}</span>
+            </div>
+            <div class="menu-card-rating" *ngIf="item.featured">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <span>4.9</span>
+            </div>
+          </div>
+        <div class="menu-card-body">
+          <h3>{{ item.name }}</h3>
+          <p>{{ item.description }}</p>
+          <div class="menu-card-footer">
+            <span class="menu-price">€{{ item.price.toFixed(2) }}</span>
+            <button class="menu-cart-btn" aria-label="Agregar al carrito">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="21" r="1"/><circle cx="21" cy="21" r="1"/><path d="M3 3h2l.4 2M7 13h10l4-8H5.4"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="section-action">
+      <a class="btn-primary" routerLink="/menu">Ver Menú Completo →</a>
+    </div>
+  </div>
+</section>
+
+<!-- About -->
+<section class="section about-section">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-image">
+        <img [src]="aboutImg" alt="Chef profesional" />
+      </div>
+      <div class="about-text">
+        <h2>Nuestra Historia</h2>
+        <p>Somos un equipo de chefs apasionados con más de 15 años de experiencia en la alta cocina internacional. Nuestra misión es llevar experiencias gastronómicas premium directamente a tu hogar.</p>
+        <p>Cada platillo es una obra de arte cuidadosamente elaborada con ingredientes de la más alta calidad, combinando técnicas tradicionales con innovación culinaria moderna.</p>
+        <div class="about-stats">
+          <div class="about-stat">
+            <div class="about-stat-number">15+</div>
+            <div class="about-stat-label">Años de Experiencia</div>
+          </div>
+          <div class="about-stat">
+            <div class="about-stat-number">50+</div>
+            <div class="about-stat-label">Platillos Únicos</div>
+          </div>
+        </div>
+        <a class="btn-primary" routerLink="/about">Conocer Más →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Gallery -->
+<section class="section gallery-section">
+  <div class="container">
+    <div class="section-header">
+      <h2>Galería</h2>
+      <p>Un vistazo detrás de escenas de nuestra cocina profesional</p>
+    </div>
+    <div class="gallery-grid">
+      <div class="gallery-item" *ngFor="let img of galleryImg">
+        <img [src]="img.url" [alt]="img.alt" loading="lazy" />
+        <div class="gallery-overlay"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="cta-bg"></div>
+  <div class="container">
+    <div class="cta-content">
+      <h2>¿Listo Para Una Experiencia Única?</h2>
+      <p>Haz tu pedido ahora y disfruta de comida gourmet en la comodidad de tu hogar</p>
+      <a class="btn-cta-large" routerLink="/contact">Ordenar Ahora</a>
+    </div>
+    <div class="cta-contact">
+      <div class="cta-contact-item">
+        <div class="cta-icon-box">📞</div>
+        <h4>Teléfono</h4>
+        <p>+49 30 1234 5678</p>
+      </div>
+      <div class="cta-contact-item">
+        <div class="cta-icon-box">✉️</div>
+        <h4>Email</h4>
+        <p>hola@orionz.berlin</p>
+      </div>
+      <div class="cta-contact-item">
+        <div class="cta-icon-box">📍</div>
+        <h4>Ubicación</h4>
+        <p>Alexanderplatz 12, Berlín</p>
+      </div>
+    </div>
+  </div>
+</section>

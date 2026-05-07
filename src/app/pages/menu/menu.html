@@ -1,0 +1,42 @@
+<section class="menu-header">
+  <h1>Nuestro Menú</h1>
+  <p>Platillos gourmet preparados con ingredientes frescos y mucho amor</p>
+</section>
+
+<div class="filters">
+  <button
+    *ngFor="let cat of categories"
+    (click)="filterByCategory(cat)"
+    [class.active]="selectedCategory() === cat"
+  >
+    {{ cat }}
+  </button>
+</div>
+
+<div class="products-grid">
+  <div class="product-card" *ngFor="let product of filteredProducts()">
+    <div class="card-badge" *ngIf="product.featured">Destacado</div>
+    <div class="card-image">
+      <img *ngIf="getProductImage(product.imageKey)" [src]="getProductImage(product.imageKey)" [alt]="product.name" class="product-img" />
+      <div *ngIf="!getProductImage(product.imageKey)" class="card-placeholder">
+        <span>{{ product.name.charAt(0) }}</span>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>{{ product.name }}</h3>
+      <p class="description">{{ product.description }}</p>
+      <div class="card-footer">
+        <span class="price">€{{ product.price.toFixed(2) }}</span>
+        <span class="category-tag">{{ product.category }}</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="loading" *ngIf="loading">
+  <p>Cargando productos...</p>
+</div>
+
+<div class="error" *ngIf="error">
+  <p>Error al cargar los productos. Intenta nuevamente.</p>
+</div>

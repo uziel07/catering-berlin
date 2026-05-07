@@ -1,0 +1,49 @@
+<section class="track-hero">
+  <h1>Rastrear tu Pedido</h1>
+  <p>Ingresa tu número de pedido para conocer el estado de tu entrega</p>
+</section>
+
+<div class="track-form">
+  <input
+    type="text"
+    placeholder="Número de pedido (ej: ORZ-2026-001)"
+    (input)="orderId.set($any($event.target).value)"
+    [value]="orderId()"
+  />
+  <button (click)="trackOrder()">Rastrear</button>
+</div>
+
+<div class="track-result" *ngIf="searched() && orderId()">
+  <div class="track-step completed">
+    <span class="step-icon">✓</span>
+    <div>
+      <strong>Pedido confirmado</strong>
+      <p>Hemos recibido tu orden</p>
+    </div>
+  </div>
+  <div class="track-step completed">
+    <span class="step-icon">✓</span>
+    <div>
+      <strong>Preparando tu pedido</strong>
+      <p>Nuestro chef está cocinando</p>
+    </div>
+  </div>
+  <div class="track-step active">
+    <span class="step-icon">⟳</span>
+    <div>
+      <strong>En camino</strong>
+      <p>Tu pedido está en ruta de entrega</p>
+    </div>
+  </div>
+  <div class="track-step pending">
+    <span class="step-icon">○</span>
+    <div>
+      <strong>Entregado</strong>
+      <p>¡Disfruta tu comida!</p>
+    </div>
+  </div>
+</div>
+
+<div class="track-empty" *ngIf="searched() && !orderId()">
+  <p>Por favor ingresa un número de pedido válido.</p>
+</div>

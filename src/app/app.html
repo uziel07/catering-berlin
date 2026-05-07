@@ -1,0 +1,79 @@
+<header>
+  <nav>
+    <div class="nav-brand">
+      <a routerLink="/home">
+        <span class="logo-icon">✦</span>
+        <span class="logo-text">Orionz</span>
+      </a>
+    </div>
+
+    <ul class="nav-links">
+      <li><a routerLink="/home" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">Inicio</a></li>
+      <li><a routerLink="/menu" routerLinkActive="active">Menú</a></li>
+      <li><a routerLink="/about" routerLinkActive="active">Nosotros</a></li>
+      <li><a routerLink="/track" routerLinkActive="active">Rastrear</a></li>
+      <li><a routerLink="/contact" routerLinkActive="active">Contacto</a></li>
+    </ul>
+
+    <div class="nav-actions">
+      <button class="cart-btn" aria-label="Carrito">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="8" cy="21" r="1"/><circle cx="21" cy="21" r="1"/>
+          <path d="M3 3h2l.4 2M7 13h10l4-8H5.4"/>
+        </svg>
+        <span class="cart-badge">0</span>
+      </button>
+      <a class="btn-cta" routerLink="/reservation">🔥 Reservar</a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Menú">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
+      </button>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <router-outlet />
+</main>
+
+<footer>
+  <div class="footer-content">
+    <div class="footer-col">
+      <div class="footer-brand">
+        <span class="logo-icon">✦</span>
+        <span class="logo-text">Orionz</span>
+      </div>
+      <p class="footer-desc">Cocina gourmet · saludable · delivery. Experiencias gastronómicas premium con entrega a domicilio en Berlín.</p>
+      <div class="footer-social">
+        <a href="#" aria-label="Facebook"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+        <a href="#" aria-label="Instagram"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+        <a href="#" aria-label="Twitter"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/></svg></a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Menú</h4>
+      <a routerLink="/home">Inicio</a>
+      <a routerLink="/menu">Menú</a>
+      <a routerLink="/about">Nosotros</a>
+      <a routerLink="/track">Rastrear</a>
+      <a routerLink="/contact">Contacto</a>
+    </div>
+    <div class="footer-col">
+      <h4>Horario</h4>
+      <p>Lun - Vie: 12:00 - 22:00</p>
+      <p>Sáb: 12:00 - 23:00</p>
+      <p>Dom: 13:00 - 21:00</p>
+    </div>
+    <div class="footer-col">
+      <h4>Contacto</h4>
+      <p>Alexanderplatz 12</p>
+      <p>10178 Berlín, Alemania</p>
+      <p>+49 30 1234 5678</p>
+      <p>hola@orionz.berlin</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 Orionz — Todos los derechos reservados</p>
+  </div>
+</footer>

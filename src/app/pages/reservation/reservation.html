@@ -1,0 +1,125 @@
+<section class="reservation-hero">
+  <div class="hero-content">
+    <h1>Reserva tu Mesa</h1>
+    <p>Experimenta una gastronomía única en Orionz</p>
+  </div>
+</section>
+
+<section class="reservation-section">
+  @if (submitted) {
+    <div class="success-message">
+      <div class="success-icon">✓</div>
+      <h2>¡Reserva Confirmada!</h2>
+      <p>Tu reservación ha sido registrada exitosamente.</p>
+      <div class="reservation-details">
+        <p><strong>ID de Reserva:</strong> {{ reservationId }}</p>
+        <p><strong>Nombre:</strong> {{ formData.name }}</p>
+        <p><strong>Fecha:</strong> {{ formData.date }} a las {{ formData.time }}</p>
+        <p><strong>Personas:</strong> {{ formData.guests }}</p>
+      </div>
+      <p class="confirmation-note">Te enviaremos un correo de confirmación a {{ formData.email }}</p>
+      <button class="btn-primary" (click)="resetForm()">Hacer otra reserva</button>
+    </div>
+  } @else {
+    <div class="reservation-form-container">
+      <h2>Completá tu Reserva</h2>
+      <p class="form-subtitle">Reservá tu experiencia gourmet en Orionz</p>
+
+      @if (error) {
+        <div class="error-message">{{ error }}</div>
+      }
+
+      <form (ngSubmit)="onSubmit()" class="reservation-form">
+        <div class="form-group">
+          <label for="name">Nombre completo *</label>
+          <input 
+            type="text" 
+            id="name" 
+            [(ngModel)]="formData.name" 
+            name="name" 
+            placeholder="Tu nombre"
+            required
+          />
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="email">Email *</label>
+            <input 
+              type="email" 
+              id="email" 
+              [(ngModel)]="formData.email" 
+              name="email" 
+              placeholder="tu@email.com"
+              required
+            />
+          </div>
+          <div class="form-group">
+            <label for="phone">Teléfono *</label>
+            <input 
+              type="tel" 
+              id="phone" 
+              [(ngModel)]="formData.phone" 
+              name="phone" 
+              placeholder="+49 XXX XXX XXXX"
+              required
+            />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="date">Fecha *</label>
+            <input 
+              type="date" 
+              id="date" 
+              [(ngModel)]="formData.date" 
+              name="date" 
+              required
+            />
+          </div>
+          <div class="form-group">
+            <label for="time">Hora *</label>
+            <select id="time" [(ngModel)]="formData.time" name="time" required>
+              <option value="">Selecciona hora</option>
+              <option value="12:00">12:00</option>
+              <option value="12:30">12:30</option>
+              <option value="13:00">13:00</option>
+              <option value="13:30">13:30</option>
+              <option value="14:00">14:00</option>
+              <option value="18:00">18:00</option>
+              <option value="18:30">18:30</option>
+              <option value="19:00">19:00</option>
+              <option value="19:30">19:30</option>
+              <option value="20:00">20:00</option>
+              <option value="20:30">20:30</option>
+              <option value="21:00">21:00</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="guests">Número de personas</label>
+          <select id="guests" [(ngModel)]="formData.guests" name="guests">
+            @for (num of [1,2,3,4,5,6,7,8]; track num) {
+              <option [value]="num">{{ num }} {{ num === 1 ? 'persona' : 'personas' }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="specialRequests">Solicitudes especiales</label>
+          <textarea 
+            id="specialRequests" 
+            [(ngModel)]="formData.specialRequests" 
+            name="specialRequests" 
+            placeholder="Alergias, ocasiones especiales, preferencias alimentarias..."
+            rows="4"
+          ></textarea>
+        </div>
+
+        <button type="submit" class="btn-submit">Confirmar Reserva</button>
+      </form>
+    </div>
+  }
+</section>
